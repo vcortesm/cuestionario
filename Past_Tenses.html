@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Past Tense Mastery Quiz — 150 Preguntas Interactivas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ajustes táctiles y de suavizado para iOS Safari y dispositivos móviles */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Barra de desplazamiento discreta para el mapa de preguntas */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navbar Superior -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+                    PT
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight">Past Tense Quiz</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">50 aleatorias de 150 preguntas</p>
+                </div>
+            </div>
+
+            <!-- Marcadores en tiempo real y controles -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Contador Aciertos / Errores -->
+                <div id="live-stats" class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold">
+                    <span class="flex items-center gap-1 text-emerald-600 dark:text-emerald-400" title="Aciertos">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span id="stat-correct">0</span>
+                    </span>
+                    <span class="text-slate-300 dark:text-slate-600">|</span>
+                    <span class="flex items-center gap-1 text-rose-600 dark:text-rose-400" title="Errores">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        <span id="stat-wrong">0</span>
+                    </span>
+                </div>
+
+                <!-- Botón Mapa de Preguntas -->
+                <button id="btn-toggle-grid" type="button" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95" title="Ver mapa de 50 preguntas" aria-label="Mapa de preguntas">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                    </svg>
+                </button>
+
+                <!-- Botón Modo Oscuro / Claro -->
+                <button id="btn-theme" type="button" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95" title="Cambiar tema" aria-label="Cambiar tema claro/oscuro">
+                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Panel desplegable: Navegador rápido de 50 preguntas -->
+    <div id="question-grid-drawer" class="hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-lg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Navegación rápida (1 – 50)</span>
+                <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Correcta</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Incorrecta</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700 inline-block"></span> Sin responder</span>
+                </div>
+            </div>
+            <div id="question-grid" class="grid grid-cols-10 sm:grid-cols-10 gap-1.5 max-h-48 overflow-y-auto custom-scrollbar p-1">
+                <!-- Botones generados por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col justify-between">
+        
+        <!-- VISTA 1: CUESTIONARIO ACTIVO -->
+        <div id="quiz-view" class="space-y-6">
+            
+            <!-- Barra de Progreso -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-medium">
+                    <span class="text-slate-600 dark:text-slate-300">
+                        Pregunta <strong id="current-q-num" class="text-indigo-600 dark:text-indigo-400 font-bold">1</strong> de <strong id="total-q-num">50</strong>
+                    </span>
+                    <span id="answered-count-label" class="text-slate-500 dark:text-slate-400">
+                        Respondidas: 0 / 50
+                    </span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300 ease-out" style="width: 2%;"></div>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Pregunta -->
+            <section id="question-card" class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 p-5 sm:p-8 fade-in">
+                
+                <!-- Etiqueta de Categoría / Tiempo Verbal -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span id="question-topic" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/60">
+                        Past Simple
+                    </span>
+                    <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">
+                        Puedes cambiar tu respuesta en cualquier momento
+                    </span>
+                </div>
+
+                <!-- Enunciado de la pregunta -->
+                <h2 id="question-text" class="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug mb-6">
+                    Cargando pregunta...
+                </h2>
+
+                <!-- Lista de 4 Opciones (Botones táctiles amplios) -->
+                <div id="options-container" class="space-y-3" role="radiogroup" aria-label="Opciones de respuesta">
+                    <!-- Opciones generadas dinámicamente -->
+                </div>
+
+                <!-- Caja de Retroalimentación Inmediata -->
+                <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl border transition-all duration-200">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="mt-0.5 shrink-0"></div>
+                        <div class="space-y-1 flex-1">
+                            <p id="feedback-title" class="font-bold text-sm sm:text-base"></p>
+                            <p id="feedback-explanation" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Controles de Navegación Inferior -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <button id="btn-prev" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition active:scale-[0.98]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    Anterior
+                </button>
+
+                <button id="btn-finish" type="button" class="order-last sm:order-none w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-slate-800 hover:bg-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 text-white transition active:scale-[0.98]">
+                    Finalizar y ver resumen
+                </button>
+
+                <button id="btn-next" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-500/20 transition active:scale-[0.98]">
+                    Siguiente
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- VISTA 2: RESUMEN FINAL -->
+        <div id="summary-view" class="hidden space-y-6 fade-in">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-6 sm:p-10 text-center space-y-6">
+                
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 mx-auto">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">¡Cuestionario Completado!</h2>
+                    <p id="summary-message" class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-lg mx-auto">
+                        Aquí tienes el desglose detallado de tu desempeño en las 50 preguntas seleccionadas.
+                    </p>
+                </div>
+
+                <!-- Tarjetas de Métricas -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto pt-2">
+                    <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50">
+                        <div id="sum-percentage" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">0%</div>
+                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Calificación</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/50">
+                        <div id="sum-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Aciertos</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-rose-50/70 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/50">
+                        <div id="sum-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Errores</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/60">
+                        <div id="sum-unanswered" class="text-2xl sm:text-3xl font-extrabold text-slate-700 dark:text-slate-300">0</div>
+                        <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Sin responder</div>
+                    </div>
+                </div>
+
+                <!-- Desglose por Tiempo Verbal -->
+                <div class="max-w-2xl mx-auto pt-2 text-left">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 text-center">Rendimiento por Tiempo Verbal</h3>
+                    <div id="tense-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+
+                <!-- Botones de Acción del Resumen -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
+                    <button id="btn-new-attempt" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-bold text-sm sm:text-base bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/25 transition active:scale-[0.98]">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        Nuevo intento (50 preguntas nuevas al azar)
+                    </button>
+                    <button id="btn-back-to-quiz" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl font-semibold text-sm sm:text-base bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition active:scale-[0.98]">
+                        Volver a revisar / corregir respuestas
+                    </button>
+                </div>
+            </div>
+
+            <!-- Desglose completo de las 50 preguntas -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 sm:p-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+                    <h3 class="text-lg font-bold">Desglose de respuestas</h3>
+                    <div class="flex gap-2">
+                        <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">Todas (50)</button>
+                        <button type="button" data-filter="wrong" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Incorrectas</button>
+                        <button type="button" data-filter="correct" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Correctas</button>
+                    </div>
+                </div>
+                <div id="summary-review-list" class="space-y-3">
+                    <!-- Lista generada dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer discreto -->
+    <footer class="py-5 text-center text-xs text-slate-400 dark:text-slate-600">
+        Banco de 150 preguntas de English Past Tense • Práctica interactiva
+    </footer>
+
+    <script>
+        /**
+         * BANCO DE 150 PREGUNTAS ÚNICAS EQUILIBRADO EN LOS 4 TIEMPOS DEL PASADO:
+         * 1. Past Simple (1 - 38): 38 preguntas
+         * 2. Past Continuous (39 - 75): 37 preguntas
+         * 3. Past Perfect (76 - 112): 37 preguntas
+         * 4. Past Perfect Continuous (113 - 150): 38 preguntas
+         */
+        const QUESTION_BANK = [
+            // --- 1. PAST SIMPLE (1 - 38) ---
+            { id: 1, topic: "Past Simple", q: "She ______ her grandmother in Madrid last summer.", options: ["visited", "visit", "was visiting", "had visited"], a: 0, exp: "Usamos Past Simple ('visited') porque 'last summer' indica una acción terminada en un momento específico del pasado." },
+            { id: 2, topic: "Past Simple", q: "We ______ for the bus in the rain for twenty minutes yesterday.", options: ["waited", "wait", "were wait", "had been waiting"], a: 0, exp: "'Yesterday' marca un evento cerrado en el pasado -> Past Simple ('waited')." },
+            { id: 3, topic: "Past Simple", q: "My father ______ his car in front of the supermarket two hours ago.", options: ["parked", "parks", "was parking", "has parked"], a: 0, exp: "La expresión 'two hours ago' requiere Past Simple ('parked')." },
+            { id: 4, topic: "Past Simple", q: "They ______ to London in 2019 and still live there.", options: ["moved", "move", "were moving", "had moved"], a: 0, exp: "Un año específico en el pasado ('in 2019') exige Past Simple ('moved')." },
+            { id: 5, topic: "Past Simple", q: "I ______ the heavy box into the kitchen by myself.", options: ["carried", "carryed", "was carry", "had carry"], a: 0, exp: "Los verbos terminados en consonante + 'y' ('carry') cambian la 'y' por 'i' y añaden '-ed' -> 'carried'." },
+            { id: 6, topic: "Past Simple", q: "Suddenly, the red car ______ right in front of the crosswalk.", options: ["stopped", "stoped", "was stopping", "stops"], a: 0, exp: "Acción repentina y puntual en el pasado. 'Stop' duplica la consonante final -> 'stopped'." },
+            { id: 7, topic: "Past Simple", q: "We ______ our weekend trip to the mountains very carefully.", options: ["planned", "planed", "plan", "planning"], a: 0, exp: "'Plan' duplica la 'n' final en Past Simple -> 'planned'." },
+            { id: 8, topic: "Past Simple", q: "Sarah ______ hard for her final biology exam last week.", options: ["studied", "studyed", "study", "studying"], a: 0, exp: "'Last week' requiere Past Simple. 'Study' cambia a 'studied'." },
+            { id: 9, topic: "Past Simple", q: "The concert ______ at 8:00 PM and ended at midnight.", options: ["started", "was starting", "had started", "starts"], a: 0, exp: "Secuencia cronológica de acciones pasadas ('started... and ended') -> Past Simple." },
+            { id: 10, topic: "Past Simple", q: "We ______ our grandparents every Sunday when we were kids.", options: ["called", "call", "were calling", "had called"], a: 0, exp: "Hábito terminado en la infancia ('when we were kids') -> Past Simple ('called')." },
+            { id: 11, topic: "Past Simple", q: "We ______ to the beach last weekend because the weather was great.", options: ["went", "goed", "gone", "were going"], a: 0, exp: "'Go' es un verbo irregular; su forma en Past Simple es 'went'." },
+            { id: 12, topic: "Past Simple", q: "She ______ a brand-new laptop two days ago.", options: ["bought", "buyed", "brought", "was buying"], a: 0, exp: "El pasado irregular de 'buy' (comprar) es 'bought' (no confundir con 'brought', de 'bring')." },
+            { id: 13, topic: "Past Simple", q: "I ______ a strange noise downstairs at 3:00 AM.", options: ["heard", "heared", "hear", "was hearing"], a: 0, exp: "El pasado simple irregular de 'hear' es 'heard'." },
+            { id: 14, topic: "Past Simple", q: "They ______ three cups of coffee during the morning meeting.", options: ["drank", "drunk", "drinked", "were drinking"], a: 0, exp: "Para 'drink': Past Simple es 'drank' ('drunk' es el participio pasado)." },
+            { id: 15, topic: "Past Simple", q: "He ______ his wallet on the train yesterday.", options: ["lost", "losed", "lose", "was losing"], a: 0, exp: "El verbo irregular 'lose' cambia a 'lost' en Past Simple." },
+            { id: 16, topic: "Past Simple", q: "We ______ an old friend from college at the airport yesterday.", options: ["saw", "seen", "seed", "were seeing"], a: 0, exp: "El Past Simple de 'see' es 'saw' ('seen' es participio)." },
+            { id: 17, topic: "Past Simple", q: "She ______ her arm when she fell off her bicycle.", options: ["broke", "broken", "breaked", "was breaking"], a: 0, exp: "El Past Simple de 'break' es 'broke'." },
+            { id: 18, topic: "Past Simple", q: "The teacher ______ us a very interesting story about ancient Rome.", options: ["told", "telled", "said", "was telling"], a: 0, exp: "'Tell' cambia a 'told' en pasado y lleva objeto indirecto ('told us')." },
+            { id: 19, topic: "Past Simple", q: "I ______ up very early today to catch the first flight.", options: ["woke", "waked", "woken", "was waking"], a: 0, exp: "El Past Simple de 'wake' es 'woke'." },
+            { id: 20, topic: "Past Simple", q: "He ______ all his savings on a vintage motorcycle last year.", options: ["spent", "spended", "spend", "was spending"], a: 0, exp: "El pasado irregular de 'spend' es 'spent'." },
+            { id: 21, topic: "Past Simple", q: "They ______ a new house near the river in 2021.", options: ["built", "builded", "build", "were building"], a: 0, exp: "'Build' es irregular y su Past Simple es 'built'." },
+            { id: 22, topic: "Past Simple", q: "I ______ my keys under the sofa cushions this morning.", options: ["found", "finded", "founded", "was finding"], a: 0, exp: "El pasado de 'find' (encontrar) es 'found' ('founded' significa 'fundó')." },
+            { id: 23, topic: "Past Simple", q: "She ______ a long letter to her cousin in Australia yesterday.", options: ["wrote", "writed", "written", "was writing"], a: 0, exp: "El Past Simple de 'write' es 'wrote'." },
+            { id: 24, topic: "Past Simple", q: "I ______ that the movie was going to be boring, but it was great.", options: ["thought", "thinked", "taught", "was thinking"], a: 0, exp: "'Thought' es el pasado de 'think' (pensar); 'taught' es el pasado de 'teach' (enseñar)." },
+            { id: 25, topic: "Past Simple", q: "Mr. Harrison ______ mathematics at this high school for thirty years before retiring.", options: ["taught", "teached", "thought", "teach"], a: 0, exp: "El pasado irregular de 'teach' (enseñar) es 'taught'." },
+            { id: 26, topic: "Past Simple", q: "She ______ some fresh flowers to the hospital room.", options: ["brought", "bringed", "bought", "was bringing"], a: 0, exp: "El pasado simple de 'bring' (traer) es 'brought'." },
+            { id: 27, topic: "Past Simple", q: "I ______ to bring my umbrella, so I got completely soaked.", options: ["forgot", "forgetted", "forgotten", "was forgetting"], a: 0, exp: "El Past Simple de 'forget' es 'forgot'." },
+            { id: 28, topic: "Past Simple", q: "______ you go to the cinema with Mark last Friday?", options: ["Did", "Were", "Had", "Do"], a: 0, exp: "Para preguntas en Past Simple con verbos principales ('go'), usamos el auxiliar 'Did' + verbo en forma base." },
+            { id: 29, topic: "Past Simple", q: "She ______ like the spicy food at the new restaurant.", options: ["didn't", "wasn't", "hadn't", "not liked"], a: 0, exp: "Después de 'didn't', el verbo principal debe ir en forma base ('like', sin -d)." },
+            { id: 30, topic: "Past Simple", q: "Where ______ you yesterday afternoon when I called?", options: ["were", "was", "did", "had"], a: 0, exp: "Con el verbo 'to be' en pasado para 'you', usamos 'were' (nunca 'did')." },
+            { id: 31, topic: "Past Simple", q: "They ______ at the party last night because they were sick.", options: ["weren't", "didn't", "wasn't", "hadn't"], a: 0, exp: "La negación de 'were' para 'they' es 'weren't'." },
+            { id: 32, topic: "Past Simple", q: "What time ______ the flight land this morning?", options: ["did", "was", "were", "had"], a: 0, exp: "'Land' es un verbo de acción en pasado; requiere el auxiliar 'did'." },
+            { id: 33, topic: "Past Simple", q: "______ the weather good during your vacation in Italy?", options: ["Was", "Did", "Were", "Had"], a: 0, exp: "'The weather' es singular (it) y no hay otro verbo, por lo que usamos 'Was'." },
+            { id: 34, topic: "Past Simple", q: "He ______ tell me that you were coming to town!", options: ["didn't", "wasn't", "hadn't", "not told"], a: 0, exp: "Tras 'didn't' usamos la forma base 'tell', nunca 'told'." },
+            { id: 35, topic: "Past Simple", q: "______ there many people at the concert last Saturday?", options: ["Were", "Was", "Did", "Had"], a: 0, exp: "Con 'many people' (plural) usamos 'Were there...?'" },
+            { id: 36, topic: "Past Simple", q: "We ______ go out last night; we just ordered pizza at home.", options: ["didn't", "weren't", "hadn't", "not went"], a: 0, exp: "'Didn't' + forma base 'go'." },
+            { id: 37, topic: "Past Simple", q: "______ he born in Mexico City or in Guadalajara?", options: ["Was", "Did", "Were", "Had"], a: 0, exp: "En inglés 'nacer' se expresa siempre con el verbo 'to be' en pasado: 'Was he born...?'" },
+            { id: 38, topic: "Past Simple", q: "How long ______ the flight from Madrid to Lima take?", options: ["did", "was", "were", "had"], a: 0, exp: "El verbo principal es 'take' (durar/tomar), así que usamos el auxiliar 'did'." },
+
+            // --- 2. PAST CONTINUOUS (39 - 75) ---
+            { id: 39, topic: "Past Continuous", q: "I ______ TV when the power suddenly went out.", options: ["was watching", "watched", "were watching", "had watched"], a: 0, exp: "Acción en progreso en el pasado ('was watching') interrumpida por una acción puntual ('went out')." },
+            { id: 40, topic: "Past Continuous", q: "While she ______ dinner, her phone rang three times.", options: ["was cooking", "cooked", "were cooking", "had cooked"], a: 0, exp: "Después de 'while' usamos Past Continuous ('was cooking') para describir la acción larga de fondo." },
+            { id: 41, topic: "Past Continuous", q: "What ______ you doing at 8:00 PM last night?", options: ["were", "was", "did", "had"], a: 0, exp: "Pregunta en Past Continuous con 'you' sobre un momento exacto del pasado -> 'What were you doing...?'" },
+            { id: 42, topic: "Past Continuous", q: "They ______ football in the park when it started to rain heavily.", options: ["were playing", "played", "was playing", "had played"], a: 0, exp: "Acción larga en progreso ('were playing') interrumpida por 'started'." },
+            { id: 43, topic: "Past Continuous", q: "At this time yesterday, I ______ on a beach in Cancun.", options: ["was relaxing", "relaxed", "were relaxing", "had relaxed"], a: 0, exp: "'At this time yesterday' señala un momento exacto en el pasado en el que la acción estaba en curso." },
+            { id: 44, topic: "Past Continuous", q: "While Tom was reading a book, Maria ______ to music.", options: ["was listening", "listened", "were listening", "had listened"], a: 0, exp: "Dos acciones simultáneas en progreso en el pasado usan ambas Past Continuous ('was listening')." },
+            { id: 45, topic: "Past Continuous", q: "The children ______ sleeping when their parents got home.", options: ["were", "was", "did", "had"], a: 0, exp: "'The children' es plural -> 'were sleeping'." },
+            { id: 46, topic: "Past Continuous", q: "It ______ raining when we left the house this morning.", options: ["wasn't", "didn't", "weren't", "hadn't"], a: 0, exp: "Negación de Past Continuous con 'It' -> 'It wasn't raining'." },
+            { id: 47, topic: "Past Continuous", q: "When the teacher walked into the classroom, the students ______.", options: ["were talking", "talked", "was talking", "had talked"], a: 0, exp: "La acción que ya estaba ocurriendo cuando entró el profesor va en Past Continuous ('were talking')." },
+            { id: 48, topic: "Past Continuous", q: "He ______ wearing a blue suit at the wedding last Saturday.", options: ["was", "were", "did", "had"], a: 0, exp: "Descripción de vestimenta en progreso en un evento pasado -> 'was wearing'." },
+            { id: 49, topic: "Past Continuous", q: "As I ______ the street, I noticed a wallet lying on the pavement.", options: ["was crossing", "crossed", "were crossing", "had crossed"], a: 0, exp: "'As' (mientras) introduce una acción en desarrollo ('was crossing')." },
+            { id: 50, topic: "Past Continuous", q: "Why ______ she crying when you saw her in the hallway?", options: ["was", "were", "did", "had"], a: 0, exp: "Pregunta en Past Continuous para 'she' -> 'Why was she crying...?'" },
+            { id: 51, topic: "Past Continuous", q: "We ______ dinner when the doorbell rang.", options: ["were having", "had", "was having", "had had"], a: 0, exp: "Acción en curso ('were having dinner') interrumpida por 'rang'." },
+            { id: 52, topic: "Past Continuous", q: "The sun was shining and the birds ______ when I woke up.", options: ["were singing", "sang", "was singing", "had sung"], a: 0, exp: "Ambientación narrativa de fondo en pasado -> Past Continuous ('were singing')." },
+            { id: 53, topic: "Past Continuous", q: "Sorry I didn't answer your call; I ______ a shower.", options: ["was taking", "took", "were taking", "had taken"], a: 0, exp: "Justificación de una acción en progreso en ese instante pasado -> 'was taking'." },
+            { id: 54, topic: "Past Continuous", q: "They ______ for the bus when they witnessed the car accident.", options: ["were waiting", "waited", "was waiting", "had waited"], a: 0, exp: "Acción en curso ('were waiting') cuando ocurrió el evento puntual ('witnessed')." },
+            { id: 55, topic: "Past Continuous", q: "What ______ your brother doing while you were cleaning the garage?", options: ["was", "were", "did", "had"], a: 0, exp: "'Your brother' es singular -> 'was... doing'." },
+            { id: 56, topic: "Past Continuous", q: "We ______ not paying attention when the instructor gave the password.", options: ["were", "was", "did", "had"], a: 0, exp: "Con 'We', el auxiliar negativo del Past Continuous es 'were not' ('weren't')." },
+            { id: 57, topic: "Past Continuous", q: "She ______ very fast when the police officer stopped her.", options: ["was driving", "drove", "were driving", "had driven"], a: 0, exp: "Acción continua ('was driving') interrumpida por 'stopped'." },
+            { id: 58, topic: "Past Continuous", q: "All afternoon yesterday, the engineers ______ testing the new software.", options: ["were", "was", "did", "had"], a: 0, exp: "'The engineers' es plural y 'all afternoon' enfatiza actividad continua -> 'were testing'." },
+            { id: 59, topic: "Past Continuous", q: "When I opened the door, my dog ______ happily at me.", options: ["was wagging its tail", "wagged its tail", "were wagging its tail", "had wagged its tail"], a: 0, exp: "Acción ya en progreso en el instante en que abrí la puerta -> Past Continuous." },
+            { id: 60, topic: "Past Continuous", q: "He ______ a text message when he bumped into a lamppost.", options: ["was sending", "sent", "were sending", "had sent"], a: 0, exp: "Estaba enviando el mensaje ('was sending') cuando chocó ('bumped')." },
+            { id: 61, topic: "Past Continuous", q: "Who ______ you talking to on the phone five minutes ago?", options: ["were", "was", "did", "had"], a: 0, exp: "Pregunta en Past Continuous con 'you' -> 'Who were you talking to...?'" },
+            { id: 62, topic: "Past Continuous", q: "While the kids ______ in the pool, the parents were preparing lunch.", options: ["were swimming", "swam", "was swimming", "had swum"], a: 0, exp: "Acciones paralelas en progreso en el pasado -> Past Continuous ('were swimming')." },
+            { id: 63, topic: "Past Continuous", q: "I ______ to music with my headphones, so I didn't hear you knock.", options: ["was listening", "listened", "were listening", "had listened"], a: 0, exp: "Causa en progreso en ese momento pasado -> 'was listening'." },
+            { id: 64, topic: "Past Continuous", q: "The wind ______ hard while we were pitching the tent.", options: ["was blowing", "blew", "were blowing", "had blown"], a: 0, exp: "Acción de fondo simultánea con 'while' -> 'was blowing'." },
+            { id: 65, topic: "Past Continuous", q: "At midnight on New Year's Eve, everyone ______ and celebrating.", options: ["was dancing", "danced", "were dancing", "had danced"], a: 0, exp: "'Everyone' lleva verbo en singular en inglés -> 'was dancing'." },
+            { id: 66, topic: "Past Continuous", q: "What ______ she wearing when you met her at the café?", options: ["was", "were", "did", "had"], a: 0, exp: "Pregunta sobre vestimenta en progreso en un punto pasado -> 'was she wearing'." },
+            { id: 67, topic: "Past Continuous", q: "They ______ arguing about money when I walked into the room.", options: ["were", "was", "did", "had"], a: 0, exp: "Con 'They' usamos 'were arguing'." },
+            { id: 68, topic: "Past Continuous", q: "I ______ working on my presentation at 11:00 PM last night.", options: ["was", "were", "did", "had"], a: 0, exp: "Momento específico en el pasado ('at 11:00 PM') -> 'I was working'." },
+            { id: 69, topic: "Past Continuous", q: "While he ______ the tree, a branch suddenly snapped.", options: ["was climbing", "climbed", "were climbing", "had climbed"], a: 0, exp: "Acción en progreso ('was climbing') interrumpida por 'snapped'." },
+            { id: 70, topic: "Past Continuous", q: "You ______ snoring so loudly last night that I couldn't sleep!", options: ["were", "was", "did", "had"], a: 0, exp: "Acción continua repetitiva en pasado con 'You' -> 'were snoring'." },
+            { id: 71, topic: "Past Continuous", q: "The chef ______ chopping vegetables while the assistant was boiling pasta.", options: ["was", "were", "did", "had"], a: 0, exp: "Dos acciones paralelas en pasado con 'The chef' (singular) -> 'was chopping'." },
+            { id: 72, topic: "Past Continuous", q: "We ______ looking for our dog when a neighbor called to say she found him.", options: ["were", "was", "did", "had"], a: 0, exp: "Acción en desarrollo ('were looking') interrumpida por la llamada." },
+            { id: 73, topic: "Past Continuous", q: "It ______ snowing heavily when our plane landed in Toronto.", options: ["was", "were", "did", "had"], a: 0, exp: "Condición climática en progreso al momento de aterrizar -> 'It was snowing'." },
+            { id: 74, topic: "Past Continuous", q: "Why ______ they running down the street so fast earlier?", options: ["were", "was", "did", "had"], a: 0, exp: "Pregunta en Past Continuous para 'they' -> 'Why were they running...?'" },
+            { id: 75, topic: "Past Continuous", q: "I ______ sleeping when the earthquake started.", options: ["was", "were", "did", "had"], a: 0, exp: "Acción en curso ('was sleeping') interrumpida por 'started'." },
+
+            // --- 3. PAST PERFECT SIMPLE (76 - 112) ---
+            { id: 76, topic: "Past Perfect", q: "When we arrived at the station, the train ______ already ______.", options: ["had / left", "has / left", "was / leaving", "had been / leaving"], a: 0, exp: "El tren salió ANTES de que llegáramos; para una acción completada antes de otra en el pasado usamos Past Perfect ('had left')." },
+            { id: 77, topic: "Past Perfect", q: "She realized she ______ her keys at home when she reached the office.", options: ["had left", "left", "was leaving", "had been leaving"], a: 0, exp: "Dejar las llaves ocurrió antes de darse cuenta ('realized') -> 'had left'." },
+            { id: 78, topic: "Past Perfect", q: "By the time the firefighters arrived, the fire ______ the whole warehouse.", options: ["had destroyed", "destroyed", "was destroying", "had been destroying"], a: 0, exp: "'By the time' + Past Simple se combina con Past Perfect ('had destroyed') para una acción ya completada." },
+            { id: 79, topic: "Past Perfect", q: "I wasn't hungry because I ______ just ______ a huge lunch.", options: ["had / eaten", "have / eaten", "was / eating", "had been / eating"], a: 0, exp: "Comer ocurrió y terminó antes de no tener hambre -> 'had eaten'." },
+            { id: 80, topic: "Past Perfect", q: "They ______ never ______ snow before they moved to Canada.", options: ["had / seen", "have / seen", "were / seeing", "had been / seeing"], a: 0, exp: "Experiencia previa a un momento del pasado ('before they moved') -> Past Perfect ('had never seen')." },
+            { id: 81, topic: "Past Perfect", q: "After he ______ his homework, he went out to meet his friends.", options: ["had finished", "finishes", "was finishing", "has finished"], a: 0, exp: "'After' marca la primera acción completada en el pasado -> Past Perfect ('had finished')." },
+            { id: 82, topic: "Past Perfect", q: "The movie ______ already started when we got into the theater.", options: ["had", "has", "was", "did"], a: 0, exp: "Auxiliar del Past Perfect para cualquier persona -> 'had' ('had already started')." },
+            { id: 83, topic: "Past Perfect", q: "She failed the test because she ______ studied at all.", options: ["hadn't", "didn't", "wasn't", "hasn't"], a: 0, exp: "La falta de estudio ocurrió antes de reprobar el examen -> 'hadn't studied'." },
+            { id: 84, topic: "Past Perfect", q: "______ you ever visited London before your trip last year?", options: ["Had", "Have", "Did", "Were"], a: 0, exp: "Pregunta sobre una experiencia anterior a otro punto del pasado -> 'Had you ever visited...?'" },
+            { id: 85, topic: "Past Perfect", q: "When I checked my wallet, I saw that someone ______ my credit card.", options: ["had stolen", "stole", "was stealing", "has stolen"], a: 0, exp: "El robo ocurrió antes de revisar la cartera -> 'had stolen'." },
+            { id: 86, topic: "Past Perfect", q: "We couldn't get into the house because we ______ lost the key.", options: ["had", "have", "were", "did"], a: 0, exp: "Perder la llave fue anterior a no poder entrar -> 'had lost'." },
+            { id: 87, topic: "Past Perfect", q: "By 2015, she ______ three bestselling novels.", options: ["had written", "wrote", "has written", "was writing"], a: 0, exp: "'By + año pasado' ('By 2015') requiere Past Perfect ('had written') para logros completados hasta ese punto." },
+            { id: 88, topic: "Past Perfect", q: "He thanked me for the gift I ______ him for his birthday.", options: ["had bought", "buy", "have bought", "was buying"], a: 0, exp: "Comprar el regalo ocurrió antes de que él diera las gracias -> 'had bought'." },
+            { id: 89, topic: "Past Perfect", q: "I didn't recognize him at first because he ______ a beard.", options: ["had grown", "grew", "has grown", "was growing"], a: 0, exp: "Dejarse crecer la barba sucedió antes del reencuentro -> 'had grown'." },
+            { id: 90, topic: "Past Perfect", q: "Once they ______ the contract, they shook hands and celebrated.", options: ["had signed", "sign", "have signed", "were signing"], a: 0, exp: "'Once' (una vez que) seguido de la acción completada previamente -> 'had signed'." },
+            { id: 91, topic: "Past Perfect", q: "The restaurant was full, so we were glad we ______ a table in advance.", options: ["had booked", "booked", "have booked", "were booking"], a: 0, exp: "Reservar ocurrió antes de llegar y ver el restaurante lleno -> 'had booked'." },
+            { id: 92, topic: "Past Perfect", q: "He told us that he ______ already ______ the report to the manager.", options: ["had / sent", "has / sent", "was / sending", "did / send"], a: 0, exp: "Estilo indirecto en pasado ('He told us') con acción anterior -> 'had sent'." },
+            { id: 93, topic: "Past Perfect", q: "Until yesterday, I ______ never ______ sushi in my life.", options: ["had / tried", "have / tried", "was / trying", "did / try"], a: 0, exp: "'Until yesterday' marca un límite en el pasado; todo lo anterior va en Past Perfect ('had never tried')." },
+            { id: 94, topic: "Past Perfect", q: "She couldn't board the plane because her passport ______.", options: ["had expired", "expired", "has expired", "was expiring"], a: 0, exp: "El pasaporte caducó antes del momento de intentar abordar -> 'had expired'." },
+            { id: 95, topic: "Past Perfect", q: "When I got to the party, most of the guests ______ already ______ home.", options: ["had / gone", "have / gone", "were / going", "did / go"], a: 0, exp: "Los invitados se fueron antes de que yo llegara -> 'had already gone'." },
+            { id: 96, topic: "Past Perfect", q: "They ______ each other for five years before they got married.", options: ["had known", "had been knowing", "knew", "have known"], a: 0, exp: "'Know' es un verbo de estado (stative verb) y no usa forma continua; usamos Past Perfect simple ('had known')." },
+            { id: 97, topic: "Past Perfect", q: "As soon as she ______ the email, she realized she had attached the wrong file.", options: ["had sent", "sends", "has sent", "was sending"], a: 0, exp: "Enviar el correo ocurrió inmediatamente antes de darse cuenta del error -> 'had sent'." },
+            { id: 98, topic: "Past Perfect", q: "The streets were empty because everyone ______ inside due to the storm.", options: ["had gone", "went", "was going", "has gone"], a: 0, exp: "Todos entraron antes de que viéramos las calles vacías -> 'had gone'." },
+            { id: 99, topic: "Past Perfect", q: "He admitted that he ______ the window while playing ball.", options: ["had broken", "broke", "was breaking", "has broken"], a: 0, exp: "Romper la ventana ocurrió antes de admitirlo ('admitted') -> 'had broken'." },
+            { id: 100, topic: "Past Perfect", q: "By the time we woke up, my mother ______ already ______ breakfast.", options: ["had / made", "has / made", "was / making", "did / make"], a: 0, exp: "'By the time' + Past Simple requiere Past Perfect ('had made')." },
+            { id: 101, topic: "Past Perfect", q: "I didn't need to clean the kitchen because my roommate ______ already ______ it.", options: ["had / done", "has / done", "was / doing", "did / do"], a: 0, exp: "La limpieza ya estaba hecha antes de que yo fuera a hacerla -> 'had done'." },
+            { id: 102, topic: "Past Perfect", q: "She was nervous on the plane because she ______ never ______ before.", options: ["had / flown", "has / flown", "was / flying", "did / fly"], a: 0, exp: "Experiencia nula previa a un vuelo pasado -> 'had never flown'." },
+            { id: 103, topic: "Past Perfect", q: "Before he moved to Tokyo, he ______ Japanese for two years in college.", options: ["had studied", "studies", "has studied", "was studying"], a: 0, exp: "Estudiar japonés ocurrió antes de mudarse a Tokio -> 'had studied'." },
+            { id: 104, topic: "Past Perfect", q: "The plant died because I ______ forgotten to water it.", options: ["had", "have", "was", "did"], a: 0, exp: "Olvidar regarla sucedió antes de que muriera -> 'had forgotten'." },
+            { id: 105, topic: "Past Perfect", q: "______ they finished painting the house before it started to rain?", options: ["Had", "Have", "Did", "Were"], a: 0, exp: "Pregunta sobre si una acción se completó antes de otra pasada -> 'Had they finished...?'" },
+            { id: 106, topic: "Past Perfect", q: "We missed the beginning of the concert because our taxi ______ stuck in traffic.", options: ["had gotten", "gets", "has gotten", "was get"], a: 0, exp: "Atascarse en el tráfico ocurrió antes de perderse el inicio -> 'had gotten'." },
+            { id: 107, topic: "Past Perfect", q: "She told me she ______ that book three times already.", options: ["had read", "reads", "has read", "was reading"], a: 0, exp: "Conteo de acciones completadas antes de un momento pasado -> 'had read'." },
+            { id: 108, topic: "Past Perfect", q: "When the police arrived at the bank, the robbers ______ already ______.", options: ["had / escaped", "have / escaped", "were / escaping", "did / escape"], a: 0, exp: "Los ladrones escaparon antes de la llegada de la policía -> 'had escaped'." },
+            { id: 109, topic: "Past Perfect", q: "He looked familiar, though I was sure I ______ never ______ him before.", options: ["had / met", "have / met", "was / meeting", "did / meet"], a: 0, exp: "Pasado del pasado ('was sure') -> 'had never met'." },
+            { id: 110, topic: "Past Perfect", q: "After the guests ______, we started washing the dishes.", options: ["had left", "leave", "have left", "were leaving"], a: 0, exp: "'After' + Past Perfect ('had left') marca la primera acción terminada." },
+            { id: 111, topic: "Past Perfect", q: "I couldn't pay for dinner because I ______ my wallet at the office.", options: ["had forgotten", "forget", "have forgotten", "was forgetting"], a: 0, exp: "Olvidar la cartera fue anterior a no poder pagar -> 'had forgotten'." },
+            { id: 112, topic: "Past Perfect", q: "By the end of the day, we ______ over 400 kilometers.", options: ["had driven", "drove", "have driven", "was driving"], a: 0, exp: "'By the end of the day' (en una narración pasada) + distancia completada -> 'had driven'." },
+
+            // --- 4. PAST PERFECT CONTINUOUS (113 - 150) — 38 PREGUNTAS DEDICADAS ---
+            { id: 113, topic: "Past Perfect Continuous", q: "They were exhausted because they ______ for over six hours.", options: ["had been driving", "have been driving", "were driving", "drove"], a: 0, exp: "Enfatiza la duración continua ('for over six hours') antes de un estado pasado ('were exhausted') -> Past Perfect Continuous." },
+            { id: 114, topic: "Past Perfect Continuous", q: "Her eyes were red and puffy because she ______.", options: ["had been crying", "has been crying", "cried", "was cry"], a: 0, exp: "Evidencia visible en el pasado ('eyes were red') causada por una actividad previa en progreso -> 'had been crying'." },
+            { id: 115, topic: "Past Perfect Continuous", q: "How long ______ you been waiting before the doctor finally called you?", options: ["had", "have", "were", "did"], a: 0, exp: "Pregunta sobre duración previa a un punto del pasado -> 'How long had you been waiting...?'" },
+            { id: 116, topic: "Past Perfect Continuous", q: "The ground was completely wet because it ______ all night.", options: ["had been raining", "has been raining", "rains", "was rain"], a: 0, exp: "Causa continua previa ('all night') a un resultado visible en el pasado ('ground was wet') -> 'had been raining'." },
+            { id: 117, topic: "Past Perfect Continuous", q: "She ______ at that company for ten years before she decided to resign.", options: ["had been working", "has been working", "worked", "was work"], a: 0, exp: "Duración continua ('for ten years') hasta un punto en el pasado ('before she decided') -> 'had been working'." },
+            { id: 118, topic: "Past Perfect Continuous", q: "My hands were covered in flour because I ______ bread all morning.", options: ["had been making", "have been making", "make", "was make"], a: 0, exp: "Actividad continua previa que explica una evidencia física pasada ('covered in flour') -> 'had been making'." },
+            { id: 119, topic: "Past Perfect Continuous", q: "We ______ for an hour when the bus finally showed up.", options: ["had been standing", "have been standing", "stood", "were stand"], a: 0, exp: "Duración continua previa ('for an hour') interrumpida por otro evento pasado ('showed up') -> 'had been standing'." },
+            { id: 120, topic: "Past Perfect Continuous", q: "He was completely out of breath because he ______ up the hill.", options: ["had been running", "has been running", "runs", "was run"], a: 0, exp: "Explica por qué estaba sin aliento en ese momento pasado -> 'had been running'." },
+            { id: 121, topic: "Past Perfect Continuous", q: "The children were dirty from head to toe because they ______ in the mud.", options: ["had been playing", "have been playing", "played", "were play"], a: 0, exp: "Causa continua previa de un estado visible en el pasado ('were dirty') -> 'had been playing'." },
+            { id: 122, topic: "Past Perfect Continuous", q: "I ______ studying for three hours when my friend called to invite me out.", options: ["had been", "have been", "was", "did"], a: 0, exp: "Duración antes de una acción pasada ('for three hours when... called') -> 'I had been studying'." },
+            { id: 123, topic: "Past Perfect Continuous", q: "They ______ living in that apartment since 2015 before they bought a house.", options: ["had been", "have been", "were", "had"], a: 0, exp: "'Since 2015' + acción continua antes de otro hecho pasado ('before they bought') -> 'had been living'." },
+            { id: 124, topic: "Past Perfect Continuous", q: "She ______ feeling well for several days, so she went to see a doctor.", options: ["hadn't been", "hasn't been", "wasn't", "didn't"], a: 0, exp: "Negación en Past Perfect Continuous ('hadn't been feeling') para explicar por qué fue al médico." },
+            { id: 125, topic: "Past Perfect Continuous", q: "Why were your clothes covered in paint? ______ you been painting the fence?", options: ["Had", "Have", "Were", "Did"], a: 0, exp: "Pregunta en Past Perfect Continuous sobre la causa de una evidencia pasada -> 'Had you been painting...?'" },
+            { id: 126, topic: "Past Perfect Continuous", q: "We were starving because we ______ eating properly all week.", options: ["hadn't been", "haven't been", "weren't", "didn't"], a: 0, exp: "Acción continua negativa previa a un estado pasado ('were starving') -> 'hadn't been eating'." },
+            { id: 127, topic: "Past Perfect Continuous", q: "The mechanic's hands were greasy because he ______ repairing the engine.", options: ["had been", "has been", "was", "had"], a: 0, exp: "Actividad continua previa que dejó rastro visible ('hands were greasy') -> 'had been repairing'." },
+            { id: 128, topic: "Past Perfect Continuous", q: "How long ______ she been learning English before she moved to London?", options: ["had", "has", "was", "did"], a: 0, exp: "Pregunta de duración antes de mudarse en el pasado -> 'How long had she been learning...?'" },
+            { id: 129, topic: "Past Perfect Continuous", q: "He had a terrible headache because he ______ at the computer screen all day.", options: ["had been staring", "has been staring", "stared", "was stare"], a: 0, exp: "Causa continua ('all day') de un síntoma pasado ('had a headache') -> 'had been staring'." },
+            { id: 130, topic: "Past Perfect Continuous", q: "The orchestra ______ rehearsing for weeks before the opening night.", options: ["had been", "has been", "were", "had"], a: 0, exp: "Preparación continua durante semanas antes de un evento pasado -> 'had been rehearsing'." },
+            { id: 131, topic: "Past Perfect Continuous", q: "It smelled like fresh coffee in the kitchen because someone ______ brewing a pot.", options: ["had been", "has been", "was", "had"], a: 0, exp: "Evidencia sensorial en el pasado ('smelled like coffee') causada por una acción previa -> 'had been brewing'." },
+            { id: 132, topic: "Past Perfect Continuous", q: "They ______ negotiating for months before they finally reached an agreement.", options: ["had been", "have been", "were", "had"], a: 0, exp: "Proceso continuo largo ('for months') antes de un logro pasado -> 'had been negotiating'." },
+            { id: 133, topic: "Past Perfect Continuous", q: "I was annoyed because I ______ trying to reach him all morning without success.", options: ["had been", "have been", "was", "had"], a: 0, exp: "Esfuerzo continuo previo que causó molestia en el pasado -> 'had been trying'." },
+            { id: 134, topic: "Past Perfect Continuous", q: "The grass was yellow because it ______ raining for almost two months.", options: ["hadn't been", "hasn't been", "wasn't", "didn't"], a: 0, exp: "Ausencia continua de lluvia previa a un resultado visible pasado -> 'hadn't been raining'." },
+            { id: 135, topic: "Past Perfect Continuous", q: "______ they been arguing before you walked into the living room?", options: ["Had", "Have", "Were", "Did"], a: 0, exp: "Pregunta en Past Perfect Continuous sobre una actividad previa al momento de entrar -> 'Had they been arguing...?'" },
+            { id: 136, topic: "Past Perfect Continuous", q: "She got sunburned because she ______ lying on the beach without sunscreen.", options: ["had been", "has been", "was", "had"], a: 0, exp: "Exposición continua previa que causó la quemadura solar pasada -> 'had been lying'." },
+            { id: 137, topic: "Past Perfect Continuous", q: "My legs were sore yesterday because I ______ hiking in the mountains on Sunday.", options: ["had been", "have been", "was", "had"], a: 0, exp: "Actividad física continua previa que explica el dolor muscular posterior -> 'had been hiking'." },
+            { id: 138, topic: "Past Perfect Continuous", q: "He ______ smoking for twenty years before he finally quit last year.", options: ["had been", "has been", "was", "had"], a: 0, exp: "Hábito continuo prolongado ('for twenty years') hasta un punto pasado ('before he quit') -> 'had been smoking'." },
+            { id: 139, topic: "Past Perfect Continuous", q: "We were soaked because we ______ walking in the storm without umbrellas.", options: ["had been", "have been", "were", "had"], a: 0, exp: "Acción continua previa que explica por qué estábamos empapados -> 'had been walking'." },
+            { id: 140, topic: "Past Perfect Continuous", q: "The dog was barking loudly because someone ______ knocking on the back door.", options: ["had been", "has been", "was", "had"], a: 0, exp: "Acción repetida/continua previa que provocó la reacción del perro -> 'had been knocking'." },
+            { id: 141, topic: "Past Perfect Continuous", q: "She ______ sleeping well lately, which is why she looked so pale at the meeting.", options: ["hadn't been", "hasn't been", "wasn't", "didn't"], a: 0, exp: "Negación en Past Perfect Continuous ('hadn't been sleeping') explicando su aspecto pasado." },
+            { id: 142, topic: "Past Perfect Continuous", q: "How many hours ______ he been driving before he stopped at the motel?", options: ["had", "has", "was", "did"], a: 0, exp: "Pregunta de duración continua antes de detenerse en el pasado -> 'How many hours had he been driving...?'" },
+            { id: 143, topic: "Past Perfect Continuous", q: "The kitchen was a complete mess because the kids ______ baking cookies.", options: ["had been", "have been", "were", "had"], a: 0, exp: "Evidencia visible en el pasado ('kitchen was a mess') por una actividad continua previa -> 'had been baking'." },
+            { id: 144, topic: "Past Perfect Continuous", q: "I ______ thinking about changing jobs for a long time before I got that offer.", options: ["had been", "have been", "was", "had"], a: 0, exp: "Proceso mental continuo ('for a long time') antes de recibir la oferta -> 'had been thinking'." },
+            { id: 145, topic: "Past Perfect Continuous", q: "They were fluent in French because they ______ living in Paris for five years.", options: ["had been", "have been", "were", "had"], a: 0, exp: "Duración continua previa ('for five years') que explica su fluidez en ese momento pasado -> 'had been living'." },
+            { id: 146, topic: "Past Perfect Continuous", q: "His voice was hoarse because he ______ shouting at the football match.", options: ["had been", "has been", "was", "had"], a: 0, exp: "Causa continua previa de un efecto físico pasado ('voice was hoarse') -> 'had been shouting'." },
+            { id: 147, topic: "Past Perfect Continuous", q: "We ______ expecting you so early! We haven't even finished setting the table.", options: ["hadn't been", "haven't been", "weren't", "didn't"], a: 0, exp: "Expectativa continua previa en pasado -> 'We hadn't been expecting you'." },
+            { id: 148, topic: "Past Perfect Continuous", q: "The hikers were relieved when they saw the cabin; they ______ walking since dawn.", options: ["had been", "have been", "were", "had"], a: 0, exp: "Duración continua desde el amanecer ('since dawn') hasta ver la cabaña -> 'had been walking'." },
+            { id: 149, topic: "Past Perfect Continuous", q: "______ it been snowing long before the highway was closed?", options: ["Had", "Has", "Was", "Did"], a: 0, exp: "Pregunta en Past Perfect Continuous sobre duración previa al cierre de la autopista -> 'Had it been snowing...?'" },
+            { id: 150, topic: "Past Perfect Continuous", q: "She won the marathon easily because she ______ training hard for over a year.", options: ["had been", "has been", "was", "had"], a: 0, exp: "Entrenamiento continuo prolongado ('for over a year') previo a ganar la carrera -> 'had been training'." }
+        ];
+
+        // --- ESTADO DE LA APLICACIÓN ---
+        const QUIZ_SIZE = 50;
+        let activeQuestions = []; // Array de 50 objetos de pregunta con opciones barajadas
+        let currentIndex = 0;
+        let currentFilter = 'all';
+
+        // --- UTILIDAD: BARAJAR ARRAY (FISHER-YATES) ---
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // --- INICIALIZAR / REINICIAR INTENTO ---
+        function startNewAttempt() {
+            // 1. Barajar las 150 preguntas y tomar exactamente 50
+            const selectedRaw = shuffleArray(QUESTION_BANK).slice(0, QUIZ_SIZE);
+
+            // 2. Para cada pregunta, barajar sus 4 opciones manteniendo el seguimiento de la correcta
+            activeQuestions = selectedRaw.map((item) => {
+                const mappedOptions = item.options.map((optText, idx) => ({
+                    text: optText,
+                    isCorrect: idx === item.a
+                }));
+                const shuffledOptions = shuffleArray(mappedOptions);
+                return {
+                    id: item.id,
+                    topic: item.topic,
+                    q: item.q,
+                    exp: item.exp,
+                    options: shuffledOptions,
+                    selectedOptionIndex: null // null = sin responder; 0..3 = índice elegido
+                };
+            });
+
+            currentIndex = 0;
+            currentFilter = 'all';
+
+            // Mostrar vista de cuestionario y ocultar resumen
+            document.getElementById('summary-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+            document.getElementById('question-grid-drawer').classList.add('hidden');
+
+            updateStats();
+            renderQuestionGrid();
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- CALCULAR Y ACTUALIZAR ESTADÍSTICAS EN TIEMPO REAL ---
+        function getStats() {
+            let correct = 0;
+            let wrong = 0;
+            let unanswered = 0;
+
+            activeQuestions.forEach(q => {
+                if (q.selectedOptionIndex === null) {
+                    unanswered++;
+                } else if (q.options[q.selectedOptionIndex].isCorrect) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            return {
+                correct,
+                wrong,
+                unanswered,
+                answered: correct + wrong
+            };
+        }
+
+        function updateStats() {
+            const stats = getStats();
+            document.getElementById('stat-correct').textContent = stats.correct;
+            document.getElementById('stat-wrong').textContent = stats.wrong;
+            document.getElementById('answered-count-label').textContent = `Respondidas: ${stats.answered} / ${QUIZ_SIZE}`;
+        }
+
+        // --- RENDERIZAR MAPA DE 50 PREGUNTAS ---
+        function renderQuestionGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            activeQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = idx + 1;
+
+                let colorClasses = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+                if (q.selectedOptionIndex !== null) {
+                    if (q.options[q.selectedOptionIndex].isCorrect) {
+                        colorClasses = 'bg-emerald-500 text-white hover:bg-emerald-600';
+                    } else {
+                        colorClasses = 'bg-rose-500 text-white hover:bg-rose-600';
+                    }
+                }
+
+                const activeRing = idx === currentIndex ? 'ring-2 ring-indigo-600 dark:ring-indigo-400 ring-offset-2 dark:ring-offset-slate-900 font-bold' : 'font-medium';
+
+                btn.className = `h-9 rounded-lg text-xs transition flex items-center justify-center ${colorClasses} ${activeRing}`;
+                btn.addEventListener('click', () => {
+                    currentIndex = idx;
+                    renderCurrentQuestion();
+                    renderQuestionGrid();
+                });
+
+                grid.appendChild(btn);
+            });
+        }
+
+        // --- RENDERIZAR PREGUNTA ACTUAL ---
+        function renderCurrentQuestion() {
+            const qObj = activeQuestions[currentIndex];
+            const letters = ['A', 'B', 'C', 'D'];
+
+            // Actualizar encabezados y barra de progreso
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('total-q-num').textContent = QUIZ_SIZE;
+            const progressPct = ((currentIndex + 1) / QUIZ_SIZE) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+
+            document.getElementById('question-topic').textContent = qObj.topic;
+            document.getElementById('question-text').textContent = qObj.q;
+
+            // Reiniciar animación suave de tarjeta
+            const card = document.getElementById('question-card');
+            card.classList.remove('fade-in');
+            void card.offsetWidth; // trigger reflow
+            card.classList.add('fade-in');
+
+            // Renderizar las 4 opciones
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const hasAnswered = qObj.selectedOptionIndex !== null;
+
+            qObj.options.forEach((opt, optIdx) => {
+                const isSelected = qObj.selectedOptionIndex === optIdx;
+                const isCorrect = opt.isCorrect;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('role', 'radio');
+                btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+
+                // Estilos dinámicos según estado de selección y corrección
+                let wrapperStyle = 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30';
+                let badgeStyle = 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+                let statusIcon = '';
+
+                if (hasAnswered) {
+                    if (isSelected && isCorrect) {
+                        wrapperStyle = 'border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 dark:border-emerald-500 ring-1 ring-emerald-500';
+                        badgeStyle = 'bg-emerald-500 text-white border-emerald-500';
+                        statusIcon = `<svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+                    } else if (isSelected && !isCorrect) {
+                        wrapperStyle = 'border-rose-500 bg-rose-50/90 dark:bg-rose-950/50 dark:border-rose-500 ring-1 ring-rose-500';
+                        badgeStyle = 'bg-rose-500 text-white border-rose-500';
+                        statusIcon = `<svg class="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+                    } else if (!isSelected && isCorrect) {
+                        // Mostrar cuál era la correcta si el usuario eligió una incorrecta
+                        wrapperStyle = 'border-emerald-400/80 dark:border-emerald-600/80 bg-emerald-50/40 dark:bg-emerald-950/20';
+                        badgeStyle = 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700';
+                        statusIcon = `<span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 shrink-0">Correcta</span>`;
+                    }
+                }
+
+                btn.className = `w-full text-left p-4 rounded-xl border-2 transition-all duration-150 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] ${wrapperStyle}`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-sm shrink-0 transition-colors ${badgeStyle}">
+                            ${letters[optIdx]}
+                        </span>
+                        <span class="font-medium text-base sm:text-lg text-slate-800 dark:text-slate-100">
+                            ${opt.text}
+                        </span>
+                    </div>
+                    ${statusIcon}
+                `;
+
+                // Evento clic: permite seleccionar o CAMBIAR la respuesta en cualquier momento
+                btn.addEventListener('click', () => {
+                    qObj.selectedOptionIndex = optIdx;
+                    updateStats();
+                    renderCurrentQuestion();
+                    renderQuestionGrid();
+                });
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Mostrar / Ocultar Retroalimentación Inmediata
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExp = document.getElementById('feedback-explanation');
+
+            if (hasAnswered) {
+                const chosen = qObj.options[qObj.selectedOptionIndex];
+                const correctOpt = qObj.options.find(o => o.isCorrect);
+
+                feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'dark:bg-emerald-950/40', 'dark:border-emerald-800/70', 'bg-rose-50', 'border-rose-200', 'dark:bg-rose-950/40', 'dark:border-rose-800/70');
+
+                if (chosen.isCorrect) {
+                    feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'dark:bg-emerald-950/40', 'dark:border-emerald-800/70');
+                    feedbackIcon.innerHTML = `<div class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></div>`;
+                    feedbackTitle.className = 'font-bold text-sm sm:text-base text-emerald-800 dark:text-emerald-300';
+                    feedbackTitle.textContent = '¡Correcto! Excelente trabajo.';
+                } else {
+                    feedbackBox.classList.add('bg-rose-50', 'border-rose-200', 'dark:bg-rose-950/40', 'dark:border-rose-800/70');
+                    feedbackIcon.innerHTML = `<div class="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></div>`;
+                    feedbackTitle.className = 'font-bold text-sm sm:text-base text-rose-800 dark:text-rose-300';
+                    feedbackTitle.textContent = `Incorrecto — La respuesta correcta es "${correctOpt.text}".`;
+                }
+
+                feedbackExp.textContent = qObj.exp;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Actualizar estado de botones Anterior / Siguiente
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            const btnNext = document.getElementById('btn-next');
+            if (currentIndex === QUIZ_SIZE - 1) {
+                btnNext.innerHTML = `Ver resumen <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+            } else {
+                btnNext.innerHTML = `Siguiente <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`;
+            }
+        }
+
+        // --- MOSTRAR PANTALLA DE RESUMEN FINAL ---
+        function showSummary() {
+            const stats = getStats();
+            const pct = Math.round((stats.correct / QUIZ_SIZE) * 100);
+
+            document.getElementById('sum-percentage').textContent = `${pct}%`;
+            document.getElementById('sum-correct').textContent = stats.correct;
+            document.getElementById('sum-wrong').textContent = stats.wrong;
+            document.getElementById('sum-unanswered').textContent = stats.unanswered;
+
+            const msgEl = document.getElementById('summary-message');
+            if (pct >= 90) {
+                msgEl.textContent = '¡Sobresaliente! Dominas el uso del Past Tense en inglés con gran precisión.';
+            } else if (pct >= 70) {
+                msgEl.textContent = '¡Muy buen resultado! Tienes una base sólida; repasa los detalles de las preguntas falladas.';
+            } else if (pct >= 50) {
+                msgEl.textContent = 'Buen esfuerzo. Revisa las explicaciones abajo y haz otro intento aleatorio para reforzar.';
+            } else {
+                msgEl.textContent = '¡Sigue practicando! Revisa cada explicación gramatical y vuelve a intentarlo.';
+            }
+
+            document.getElementById('quiz-view').classList.add('hidden');
+            document.getElementById('question-grid-drawer').classList.add('hidden');
+            document.getElementById('summary-view').classList.remove('hidden');
+
+            renderTenseBreakdown();
+            renderSummaryReviewList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- RENDERIZAR DESGLOSE POR TIEMPO VERBAL EN EL RESUMEN ---
+        function renderTenseBreakdown() {
+            const container = document.getElementById('tense-breakdown-grid');
+            container.innerHTML = '';
+
+            const tenses = ["Past Simple", "Past Continuous", "Past Perfect", "Past Perfect Continuous"];
+            tenses.forEach(tense => {
+                const items = activeQuestions.filter(q => q.topic === tense);
+                const total = items.length;
+                const correct = items.filter(q => q.selectedOptionIndex !== null && q.options[q.selectedOptionIndex].isCorrect).length;
+                const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+                const card = document.createElement('div');
+                card.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 space-y-2';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
+                        <span class="text-slate-800 dark:text-slate-200">${tense}</span>
+                        <span class="text-indigo-600 dark:text-indigo-400 font-bold">${correct} / ${total} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- RENDERIZAR LISTA DE REVISIÓN EN RESUMEN ---
+        function renderSummaryReviewList() {
+            const container = document.getElementById('summary-review-list');
+            container.innerHTML = '';
+
+            activeQuestions.forEach((qObj, idx) => {
+                const isAnswered = qObj.selectedOptionIndex !== null;
+                const isCorrect = isAnswered && qObj.options[qObj.selectedOptionIndex].isCorrect;
+
+                if (currentFilter === 'correct' && !isCorrect) return;
+                if (currentFilter === 'wrong' && (isCorrect || !isAnswered)) return;
+
+                const correctOpt = qObj.options.find(o => o.isCorrect);
+                const userOpt = isAnswered ? qObj.options[qObj.selectedOptionIndex] : null;
+
+                let badgeHtml = '';
+                let borderClass = 'border-slate-200 dark:border-slate-800';
+
+                if (!isAnswered) {
+                    badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">Sin responder</span>`;
+                } else if (isCorrect) {
+                    badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400">Correcta</span>`;
+                    borderClass = 'border-emerald-200/80 dark:border-emerald-900/50';
+                } else {
+                    badgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-400">Incorrecta</span>`;
+                    borderClass = 'border-rose-200/80 dark:border-rose-900/50';
+                }
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl border ${borderClass} bg-slate-50/50 dark:bg-slate-800/30 space-y-2`;
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">#${idx + 1} • ${qObj.topic}</span>
+                        <div class="flex items-center gap-2">
+                            ${badgeHtml}
+                            <button type="button" class="edit-q-btn text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                                Ir a pregunta
+                            </button>
+                        </div>
+                    </div>
+                    <p class="font-semibold text-sm sm:text-base text-slate-900 dark:text-slate-100">${qObj.q}</p>
+                    <div class="text-xs sm:text-sm space-y-1 pt-1">
+                        ${isAnswered ? `<p class="${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">Tu respuesta: <strong>${userOpt.text}</strong></p>` : ''}
+                        ${!isCorrect ? `<p class="text-emerald-700 dark:text-emerald-400">Respuesta correcta: <strong>${correctOpt.text}</strong></p>` : ''}
+                        <p class="text-slate-600 dark:text-slate-400 pt-1">${qObj.exp}</p>
+                    </div>
+                `;
+
+                card.querySelector('.edit-q-btn').addEventListener('click', () => {
+                    currentIndex = idx;
+                    document.getElementById('summary-view').classList.add('hidden');
+                    document.getElementById('quiz-view').classList.remove('hidden');
+                    renderCurrentQuestion();
+                    renderQuestionGrid();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                container.appendChild(card);
+            });
+
+            if (container.innerHTML === '') {
+                container.innerHTML = `<p class="text-center text-sm text-slate-500 py-6">No hay preguntas en esta categoría.</p>`;
+            }
+        }
+
+        // --- EVENTOS DE NAVEGACIÓN Y TEMA ---
+        document.getElementById('btn-prev').addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+                renderQuestionGrid();
+            }
+        });
+
+        document.getElementById('btn-next').addEventListener('click', () => {
+            if (currentIndex < QUIZ_SIZE - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+                renderQuestionGrid();
+            } else {
+                showSummary();
+            }
+        });
+
+        document.getElementById('btn-finish').addEventListener('click', showSummary);
+        document.getElementById('btn-new-attempt').addEventListener('click', startNewAttempt);
+
+        document.getElementById('btn-back-to-quiz').addEventListener('click', () => {
+            document.getElementById('summary-view').classList.add('hidden');
+            document.getElementById('quiz-view').classList.remove('hidden');
+            renderCurrentQuestion();
+            renderQuestionGrid();
+        });
+
+        document.getElementById('btn-toggle-grid').addEventListener('click', () => {
+            const drawer = document.getElementById('question-grid-drawer');
+            drawer.classList.toggle('hidden');
+        });
+
+        // Filtros en la vista de resumen
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.dataset.filter;
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+                });
+                btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white';
+                renderSummaryReviewList();
+            });
+        });
+
+        // Tema Oscuro / Claro con detección del sistema
+        const htmlEl = document.documentElement;
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            htmlEl.classList.add('dark');
+        }
+        document.getElementById('btn-theme').addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+        });
+
+        // Soporte de teclado (Flechas Izquierda / Derecha en escritorio)
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('quiz-view').classList.contains('hidden')) return;
+            if (e.key === 'ArrowRight' && currentIndex < QUIZ_SIZE - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+                renderQuestionGrid();
+            } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+                renderQuestionGrid();
+            }
+        });
+
+        // Iniciar la aplicación al cargar
+        window.addEventListener('DOMContentLoaded', startNewAttempt);
+    </script>
+</body>
+</html>
